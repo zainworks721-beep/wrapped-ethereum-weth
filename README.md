@@ -1,66 +1,23 @@
-## Foundry
+# Wrapped Ethereum (WETH)
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A Foundry implementation of **Wrapped Ether (WETH)** providing a 1:1 ETH-backed ERC-20 token (`Wrapped Ether`, `WETH`, 18 decimals) built with OpenZeppelin `ERC20` and `ReentrancyGuard`.
 
-Foundry consists of:
+## Contracts
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+- `src/WETH.sol` — ERC-20 compatible WETH contract with `deposit()`, automatic `receive()` wrapping, and reentrancy-protected `withdraw(uint256)`.
+- `script/DeployWETH.s.sol` — Deployment script for `WETH`.
+- `test/WETH.t.sol` — Foundry test suite covering deposits, direct ETH transfers, full/partial withdrawals, insufficient balance reverts, `transfer`, and `approve`/`transferFrom`.
 
-## Documentation
+## Commands
 
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```bash
+forge fmt --check
+forge build
+forge test -vv
 ```
 
-### Test
+## Sepolia Deployment
 
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+```bash
+forge script script/DeployWETH.s.sol:DeployWETH --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast --verify
 ```
